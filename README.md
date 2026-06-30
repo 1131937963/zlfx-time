@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 刷题时间记录与数据分析平台
 
-## Getting Started
+一个基于 Next.js 构建的刷题时间记录和数据分析平台，帮助开发者追踪编程练习进度。
 
-First, run the development server:
+## ✨ 功能特性
+
+- **时间记录** - 记录每次刷题的开始和结束时间
+- **分类统计** - 按题目类型（算法、数据库、系统设计等）分类统计
+- **目标管理** - 设置每日/每周刷题目标
+- **趋势分析** - 可视化展示刷题进度趋势
+- **社区排名** - 查看其他用户的刷题排名
+- **主题切换** - 支持明暗主题切换
+
+## 🛠️ 技术栈
+
+- **框架**: Next.js 15
+- **语言**: TypeScript
+- **数据库**: SQLite (Prisma ORM)
+- **样式**: TailwindCSS 3
+- **认证**: NextAuth.js
+- **图表**: Chart.js
+- **部署**: Docker
+
+## 🚀 快速开始
+
+### 安装依赖
+
+```bash
+npm install
+```
+
+### 开发模式
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+访问 http://localhost:3000 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 构建生产版本
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### Docker 部署
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up -d
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 项目结构
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/          # Next.js App Router
+│   ├── api/      # API 路由
+│   ├── login/    # 登录页面
+│   ├── register/ # 注册页面
+│   ├── records/  # 记录页面
+│   └── profile/  # 个人资料页面
+├── components/   # UI 组件
+│   ├── ui/       # 基础 UI 组件
+│   └── ...       # 业务组件
+├── lib/          # 工具库
+│   ├── auth.ts   # 认证相关
+│   ├── cache.ts  # 缓存管理
+│   └── prisma.ts # Prisma 客户端
+└── middleware.ts # 中间件
+```
 
-## Deploy on Vercel
+## 🔧 环境变量
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+创建 `.env` 文件：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+DATABASE_URL="file:./data/dev.db"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key"
+```
+
+## 📊 API 接口
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/api/register` | POST | 用户注册 |
+| `/api/auth/signin` | POST | 用户登录 |
+| `/api/records` | GET/POST | 记录列表/创建记录 |
+| `/api/records/:id` | PUT/DELETE | 更新/删除记录 |
+| `/api/ranking` | GET | 社区排名 |
+| `/api/goal` | GET/POST | 目标管理 |
+
+## 📄 许可证
+
+MIT License
