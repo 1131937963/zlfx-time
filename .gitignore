@@ -1,0 +1,57 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files（含密钥，严禁提交）
+.env
+.env.local
+.env*.local
+.env.production
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# 数据库文件（含真实用户数据，严禁提交）
+prisma/*.db
+prisma/*.db-journal
+
+# 备份文件
+*.bak
+*.bak.*
+
+# 临时/测试文件
+nul
+test_*.txt
+test_write.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp

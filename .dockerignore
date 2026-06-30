@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+.env
+.env*.local
+.env.production
+data
+prisma/*.db
+prisma/*.db-journal
+nul
+*.bak
+test_*.txt
+test_write.txt
+.vscode
+.idea

@@ -1,0 +1,27 @@
+services:
+  zlfx-time:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zlfx-time
+    restart: always
+    ports:
+      # 宿主机端口:容器端口 —— 如需改端口改左侧即可
+      - "3000:3000"
+    volumes:
+      # 将 SQLite 数据库文件持久化到宿主机 ./data/ 目录
+      # 容器内 prisma 目录用于存放 prod.db
+      - ./data:/app/prisma/data
+    env_file:
+      - .env.production
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
